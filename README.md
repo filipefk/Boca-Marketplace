@@ -130,6 +130,16 @@ Como gerar a Application Password e configurar as variáveis: [credentials-setup
 
 ---
 
+### `winui-plugin` — WinUI 3 / Windows App SDK
+
+| Skill | O que faz |
+|---|---|
+| `winui3-app` | Regras, boas práticas e lições aprendidas para criar e manter aplicações WinUI 3 (Windows App SDK, .NET 10) com Fluent Design do Windows 11: projeto e publicação não empacotada, Mica e TitleBar, temas, arquitetura (code-behind ou MVVM) e, principalmente, listas, árvores e tabelas — seleção, clique, menu de contexto, destaque de seleção, filtro, ordenação e arrastar e soltar |
+
+**Variáveis de ambiente:** nenhuma — é uma skill de conhecimento, aplicada ao escrever ou revisar código XAML/C#.
+
+---
+
 ## Configurando variáveis de ambiente
 
 **Windows (PowerShell)**

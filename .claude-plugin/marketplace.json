@@ -31,6 +31,11 @@
       "name": "wordpress-plugin",
       "description": "Skills para ler e editar posts do WordPress (sem criar nem excluir)",
       "source": "./plugins/wordpress-plugin"
+    },
+    {
+      "name": "winui-plugin",
+      "description": "Regras e lições aprendidas para criar aplicações WinUI 3 (Windows App SDK, .NET 10) com Fluent Design",
+      "source": "./plugins/winui-plugin"
     }
   ]
 }
