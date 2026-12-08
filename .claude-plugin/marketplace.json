@@ -26,6 +26,11 @@
       "name": "board-plugin",
       "description": "Skills para ler e escrever cards em boards do Trello",
       "source": "./plugins/board-plugin"
+    },
+    {
+      "name": "wordpress-plugin",
+      "description": "Skills para ler e editar posts do WordPress (sem criar nem excluir)",
+      "source": "./plugins/wordpress-plugin"
     }
   ]
 }

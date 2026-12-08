@@ -32,6 +32,7 @@ Com o marketplace adicionado, instale os plugins desejados:
 /plugin install gitlab-plugin@boca-marketplace
 /plugin install azure-plugin@boca-marketplace
 /plugin install board-plugin@boca-marketplace
+/plugin install wordpress-plugin@boca-marketplace
 ```
 
 O marketplace e os plugins também aparecem na interface do Claude Code Desktop e podem ser gerenciados por lá (instalar, desabilitar, remover...).
@@ -114,6 +115,18 @@ Como gerar o Personal Access Token e configurar as variáveis: [token-setup.md](
 ```
 https://trello.com/1/authorize?expiration=never&scope=read,write&response_type=token&name=[nome+do+app]&key=[Chave de API]
 ```
+
+---
+
+### `wordpress-plugin` — WordPress (API REST `wp/v2`)
+
+| Skill | O que faz |
+|---|---|
+| `wordpress-post` | Lista, busca, lê e edita posts (título, conteúdo, resumo, slug, status, data, categorias e tags) e consulta revisões. **Não cria nem exclui posts** |
+
+**Variáveis de ambiente:** `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` (mesmos nomes do servidor `wordpress-mcp`).
+
+Como gerar a Application Password e configurar as variáveis: [credentials-setup.md](plugins/wordpress-plugin/skills/wordpress-post/references/credentials-setup.md).
 
 ---
 

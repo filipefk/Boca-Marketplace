@@ -37,6 +37,10 @@ plugins/
     skills/
       trello-card/                       # cards no Trello (references: card-rules, card-models em Markdown)
       generate-card-trello/              # fluxo multi-fase (Analyze → Discuss → Structure → Create); delega a criação para a trello-card
+  wordpress-plugin/
+    .claude-plugin/plugin.json
+    skills/
+      wordpress-post/                    # lê e edita posts; NÃO cria nem exclui (references: api-reference, post-rules, credentials-setup)
 ```
 
 Cada skill fica em `plugins/<plugin>/skills/<skill>/SKILL.md`, com arquivos de apoio em `references/`.
@@ -61,5 +65,6 @@ Ao adicionar um novo plugin, ele precisa ser registrado em `.claude-plugin/marke
 | `gitlab-plugin` | `gitlab-card`, `gitlab-pr`, `gitlab-release`, `gitlab-wiki` | `GITLAB_URL`, `GITLAB_TOKEN` (opcional `GITLAB_PROJECT`) |
 | `azure-plugin` | `azure-card` | `AZURE_URL_BOARD`, `AZURE_USER_API_KEY` |
 | `board-plugin` | `trello-card`, `generate-card-trello` | `TRELLO_API_KEY`, `TRELLO_TOKEN` |
+| `wordpress-plugin` | `wordpress-post` | `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` |
 
 Detalhes de como obter cada credencial estão no [README.md](README.md).
