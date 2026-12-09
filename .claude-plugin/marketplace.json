@@ -36,6 +36,11 @@
       "name": "winui-plugin",
       "description": "Regras e lições aprendidas para criar aplicações WinUI 3 (Windows App SDK, .NET 10) com Fluent Design",
       "source": "./plugins/winui-plugin"
+    },
+    {
+      "name": "dotnet-api-plugin",
+      "description": "Cria e mantém APIs REST em .NET 10 com DDD, JWT, multi-tenant por organização, jobs, mensageria e testes de integração com Testcontainers",
+      "source": "./plugins/dotnet-api-plugin"
     }
   ]
 }

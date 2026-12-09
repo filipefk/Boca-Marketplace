@@ -45,6 +45,10 @@ plugins/
     .claude-plugin/plugin.json
     skills/
       winui3-app/                        # skill de conhecimento: regras e lições para apps WinUI 3 (references: projeto, janela, arquitetura, listas, árvores, menus/seleção, eventos, diálogos, webview2)
+  dotnet-api-plugin/
+    .claude-plugin/plugin.json
+    skills/
+      dotnet-api/                        # skill de conhecimento e geração: APIs REST .NET 10 (comandos nova/crud/revisar; references: versões, estrutura, domínio, application, infraestrutura, segurança, fluxos de conta, pipeline, exceptions/communication, jobs/mensageria/e-mail, inicialização, testes, crud)
 ```
 
 Cada skill fica em `plugins/<plugin>/skills/<skill>/SKILL.md`, com arquivos de apoio em `references/`.
@@ -59,7 +63,7 @@ Ao adicionar um novo plugin, ele precisa ser registrado em `.claude-plugin/marke
 - **Credenciais vêm de variáveis de ambiente**, nunca de arquivos do repositório. Os scripts bash usam a forma `VAR="${VAR:?Variável VAR não encontrada}"` para falhar cedo.
 - **Payloads JSON via arquivo temporário** (`mktemp` + `--data-binary "@arquivo"`), não inline no `-d`, para evitar problemas de escaping.
 - Erros de API devem ser exibidos ao usuário, não engolidos.
-- **Skills de conhecimento** (como a `winui3-app`) não chamam API nem usam credenciais: as regras de confirmação, `curl` e variáveis de ambiente acima não se aplicam. Nelas, cada lição deve explicar o porquê (o bug que ela evita) e os trechos de código devem ser conferidos contra o código-fonte de onde a lição veio.
+- **Skills de conhecimento** (como a `winui3-app` e a `dotnet-api`) não chamam API nem usam credenciais: as regras de confirmação, `curl` e variáveis de ambiente acima não se aplicam. Nelas, cada lição deve explicar o porquê (o bug que ela evita) e os trechos de código devem ser conferidos contra o código-fonte de onde a lição veio.
 - **Dependências entre skills ficam no mesmo plugin**: as skills `google-*` referenciam `../google-drive/references/oauth-setup.md`; as `gitlab-*` compartilham as mesmas credenciais; a `generate-card-trello` delega a criação do card para a `trello-card`. Ao mover uma skill de plugin, verifique esses caminhos relativos.
 
 ## Variáveis de ambiente necessárias
@@ -72,5 +76,6 @@ Ao adicionar um novo plugin, ele precisa ser registrado em `.claude-plugin/marke
 | `board-plugin` | `trello-card`, `generate-card-trello` | `TRELLO_API_KEY`, `TRELLO_TOKEN` |
 | `wordpress-plugin` | `wordpress-post` | `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` |
 | `winui-plugin` | `winui3-app` | nenhuma |
+| `dotnet-api-plugin` | `dotnet-api` | nenhuma |
 
 Detalhes de como obter cada credencial estão no [README.md](README.md).

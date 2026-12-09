@@ -140,6 +140,16 @@ Como gerar a Application Password e configurar as variáveis: [credentials-setup
 
 ---
 
+### `dotnet-api-plugin` — APIs REST em .NET 10
+
+| Skill | O que faz |
+|---|---|
+| `dotnet-api` | Cria, amplia e revisa APIs REST em .NET 10 com DDD em camadas, PostgreSQL (EF Core 10), JWT Bearer em dois esquemas (usuário e sistema cliente), permissões no banco, multi-tenant por organização com filtro global do EF, FluentValidation, MapearAuto, OData, Swagger, Hangfire, RabbitMQ, e-mail com outbox, Serilog, health checks e testes NUnit (unitários e de integração com Testcontainers). Comandos: `/dotnet-api nova <NomeApi>` gera a solução completa com Usuário, Sistema Cliente e Organização; `/dotnet-api crud <Entidade>` adiciona um CRUD em todas as camadas com testes; `/dotnet-api revisar` confere uma API existente contra as regras |
+
+**Variáveis de ambiente:** nenhuma — é uma skill de conhecimento e geração de código. A skill não roda build, migration nem teste: ao terminar, informa os comandos (`dotnet build`, `dotnet ef migrations add ...`, `dotnet test` — este último precisa do Docker rodando).
+
+---
+
 ## Configurando variáveis de ambiente
 
 **Windows (PowerShell)**
