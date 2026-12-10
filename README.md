@@ -8,7 +8,7 @@ Marketplace de plugins do Claude Code.
 
 O Claude Code possui um sistema de **plugins** que permite estender suas capacidades com novas skills (habilidades). Um **Marketplace** é um repositório Git (ou pasta local) que empacota um conjunto de plugins prontos para uso, tornando fácil compartilhá-los e instalá-los com um único comando.
 
-Cada plugin é composto por arquivos `SKILL.md` — documentos em Markdown que ensinam o Claude Code a executar uma tarefa específica (chamadas de API, processamento de texto, interação com ferramentas externas), tudo orquestrado pelo próprio Claude.
+Cada plugin é composto por arquivos `SKILL.md` — documentos em Markdown que ensinam o Claude Code a executar uma tarefa específica (chamadas de API, processamento de texto, interação com ferramentas externas), tudo orquestrado pelo próprio Claude. Há também skills de **conhecimento** (como a `winui3-app` e a `dotnet-api`), que não chamam APIs e trazem regras e lições aprendidas a seguir ao escrever ou revisar código.
 
 ---
 
@@ -33,6 +33,8 @@ Com o marketplace adicionado, instale os plugins desejados:
 /plugin install azure-plugin@boca-marketplace
 /plugin install board-plugin@boca-marketplace
 /plugin install wordpress-plugin@boca-marketplace
+/plugin install winui-plugin@boca-marketplace
+/plugin install dotnet-api-plugin@boca-marketplace
 ```
 
 O marketplace e os plugins também aparecem na interface do Claude Code Desktop e podem ser gerenciados por lá (instalar, desabilitar, remover...).
@@ -44,6 +46,16 @@ O Claude Code pode atualizar automaticamente marketplaces e seus plugins na inic
 ---
 
 ## Plugins disponíveis
+
+| Plugin | Skills | Variáveis de ambiente |
+|---|---|---|
+| [`google-plugin`](#google-plugin--google-drive-docs-sheets-slides-e-drawio) | `google-drive`, `google-docs`, `google-sheets`, `google-slides`, `draw-io` | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` |
+| [`gitlab-plugin`](#gitlab-plugin--gitlab-community-edition-api-rest-v4) | `gitlab-card`, `gitlab-pr`, `gitlab-release`, `gitlab-wiki` | `GITLAB_URL`, `GITLAB_TOKEN` (opcional `GITLAB_PROJECT`) |
+| [`azure-plugin`](#azure-plugin--azure-devops) | `azure-card` | `AZURE_URL_BOARD`, `AZURE_USER_API_KEY` |
+| [`board-plugin`](#board-plugin--trello) | `trello-card`, `generate-card-trello` | `TRELLO_API_KEY`, `TRELLO_TOKEN` |
+| [`wordpress-plugin`](#wordpress-plugin--wordpress-api-rest-wpv2) | `wordpress-post` | `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` |
+| [`winui-plugin`](#winui-plugin--winui-3--windows-app-sdk) | `winui3-app` | nenhuma |
+| [`dotnet-api-plugin`](#dotnet-api-plugin--apis-rest-em-net-10) | `dotnet-api` | nenhuma |
 
 ### `google-plugin` — Google Drive, Docs, Sheets, Slides e draw.io
 

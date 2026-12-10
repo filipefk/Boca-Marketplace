@@ -36,7 +36,7 @@ plugins/
     .claude-plugin/plugin.json
     skills/
       trello-card/                       # cards no Trello (references: card-rules, card-models em Markdown)
-      generate-card-trello/              # fluxo multi-fase (Analyze → Discuss → Structure → Create); delega a criação para a trello-card
+      generate-card-trello/              # fluxo multi-fase (Analyze → Discuss → Structure → Create); delega a criação para a trello-card (references: ANALYZE, DISCUSS, USER-STORY, API-SPEC, DATABASE-SPEC, INTEGRATION-SPEC, GENERATE-CARD)
   wordpress-plugin/
     .claude-plugin/plugin.json
     skills/
