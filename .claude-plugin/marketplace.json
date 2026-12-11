@@ -39,7 +39,7 @@
     },
     {
       "name": "dotnet-api-plugin",
-      "description": "Cria e mantém APIs REST em .NET 10 com DDD, JWT, multi-tenant por organização, jobs, mensageria e testes de integração com Testcontainers",
+      "description": "Cria e mantém APIs REST em .NET 10 com DDD, JWT, multi-tenant por organização, jobs, mensageria e testes de integração com Testcontainers, e o painel administrativo web (React + Vite + shadcn/ui, white label) dessas APIs",
       "source": "./plugins/dotnet-api-plugin"
     }
   ]

@@ -38,7 +38,8 @@ try
 
     builder.Services.AddRouting(opcoes => opcoes.LowercaseUrls = true);
     builder.Services
-        .AddControllers()
+        // A API só recebe JSON. Sem isto o OData anuncia application/xml no corpo e o Swagger (exemplos) falha ao gerar o XML.
+        .AddControllers(opcoes => opcoes.Filters.Add(new ConsumesAttribute("application/json")))
         .AddJsonOptions(opcoes => opcoes.JsonSerializerOptions.Converters.Add(new StringConverter()))
         .AddOData(opcoes => opcoes.Filter().OrderBy().SetMaxTop(PaginacaoOData.TamanhoMaximo))
         .ConfigureApiBehaviorOptions(opcoes =>
@@ -104,6 +105,8 @@ public partial class Program;
 ```
 
 `public partial class Program;` existe para a `WebApplicationFactory<Program>` dos testes de integração.
+
+O `ConsumesAttribute("application/json")` global é obrigatório: o `AddOData` registra formatadores de entrada que aceitam `application/xml`, o Swagger passa a listar XML no corpo das requisições e o `Swashbuckle.AspNetCore.Filters` tenta serializar os exemplos em XML. Sem formatador de saída XML, isso lança `FormatterNotFoundException` e o `/swagger/v1/swagger.json` responde 500 ("Failed to load API definition"). Como filtro global, vale também para os controllers criados depois.
 
 ### Ordem da pipeline
 
@@ -595,6 +598,7 @@ public sealed class EmailHealthCheck(IEnviarEmailService enviarEmailService) : I
 - [ ] Controllers `sealed`, rota explícita minúscula, use case por `[FromServices]`, `ProducesResponseType` de todos os status, `CancellationToken`.
 - [ ] `TratadorExcecoes` loga o 500 com stack trace e não vaza detalhe; `InvalidModelStateResponseFactory` devolve `ResponseErro`.
 - [ ] Swagger só em Development; esquemas Bearer e AppToken; `[PesquisaOData]` nas pesquisas.
+- [ ] `ConsumesAttribute("application/json")` como filtro global no `AddControllers` (senão o `swagger.json` dá 500 por causa do XML do OData).
 - [ ] `ConsultaOData` com cache só do EDM e campos sensíveis fora do modelo.
 - [ ] `/health/live` sem dependência e sem token; `/health/ready` com token; e-mail e mensageria como `Degraded`.
 - [ ] `public partial class Program;` no fim do `Program.cs`.

@@ -20,10 +20,12 @@ Esta é uma skill de **conhecimento e geração de código**: não chama API ext
 2. Siga a ordem de [estrutura-da-solucao.md](references/estrutura-da-solucao.md#ordem-de-geração): props centrais → projetos → Domain → Exceptions/Communication → Application → Infrastructure → Initialization → API → testes → arquivos da raiz.
 3. Antes de gravar os `.csproj`, confira as versões como manda [versoes-e-pacotes.md](references/versoes-e-pacotes.md#procedimento-na-hora-de-gerar).
 4. Gere também o `CLAUDE.md` da nova API ([inicializacao-e-configuracao.md](references/inicializacao-e-configuracao.md#claudemd-da-api)).
+5. Gere na raiz da solução `{NomeApi}.postman_collection.json` e `{NomeApi}.postman_environment.json`, com todas as rotas dos controllers gerados e **sem nenhuma credencial**: tokens, e-mail e senhas ficam como variáveis vazias que o desenvolvedor preenche no Postman ([postman.md](references/postman.md)).
+6. Ao terminar, mencione que o painel administrativo web da API sai com a skill irmã `dotnet-api-front` (`/dotnet-api-front novo`).
 
 ### `crud`
 
-Siga [crud.md](references/crud.md): pergunte os campos, se a entidade é da organização e a permissão; gere os arquivos na ordem listada e termine com os comandos de migration e teste.
+Siga [crud.md](references/crud.md): pergunte os campos, se a entidade é da organização e a permissão; gere os arquivos na ordem listada, acrescente a pasta da entidade na collection do Postman e a variável `{entidade}Id` no environment ([postman.md](references/postman.md#dotnet-api-crud)) e termine com os comandos de migration e teste.
 
 ### `revisar`
 
@@ -76,7 +78,7 @@ Leia o `CLAUDE.md` da API, percorra as regras essenciais abaixo e o checklist de
 **API e pipeline** — [api-e-pipeline.md](references/api-e-pipeline.md)
 19. Controllers finos e `sealed`, use case por `[FromServices]` no método, rotas em minúsculas, `ProducesResponseType` de todos os status.
 20. Erros por `IExceptionHandler` devolvendo `ResponseErro` (com `TokenEstaExpirado`), **logando a exceção com stack trace**; 500 nunca vaza detalhe.
-21. Swagger (UI e JSON) só em Development; Serilog por `ReadFrom.Configuration`; `/health/live` sem token.
+21. Swagger (UI e JSON) só em Development, com `ConsumesAttribute("application/json")` global no `AddControllers` (sem ele o OData anuncia XML e o `swagger.json` dá 500); Serilog por `ReadFrom.Configuration`; `/health/live` sem token.
 
 **Exceções e DTOs** — [exceptions-e-communication.md](references/exceptions-e-communication.md)
 22. Toda exceção de negócio herda de `ExceptionBase`; DTOs `Request*`/`Response*` sem lógica; respostas genéricas `ResponseErro`, `ResponsePaginado<T>`, `ResponseCadastrarEmLote<TReq,TRes>`.
@@ -109,6 +111,7 @@ Leia o `CLAUDE.md` da API, percorra as regras essenciais abaixo e o checklist de
 - [jobs-mensageria-email.md](references/jobs-mensageria-email.md) — Hangfire, catálogo de jobs, RabbitMQ, e-mail
 - [inicializacao-e-configuracao.md](references/inicializacao-e-configuracao.md) — migrations, seed, appsettings, user-secrets, Docker, `CLAUDE.md` da API
 - [testes.md](references/testes.md) — TestUtil, unitários, integração com Testcontainers, E2E, casos obrigatórios
+- [postman.md](references/postman.md) — collection e environment do Postman gerados com a API (pastas, auth, scripts que encadeiam tokens e ids, exemplos de resposta)
 - [crud.md](references/crud.md) — roteiro do `/dotnet-api crud`
 
 ## Convenções de código

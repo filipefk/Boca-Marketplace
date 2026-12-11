@@ -8,7 +8,7 @@ Marketplace de plugins do Claude Code.
 
 O Claude Code possui um sistema de **plugins** que permite estender suas capacidades com novas skills (habilidades). Um **Marketplace** é um repositório Git (ou pasta local) que empacota um conjunto de plugins prontos para uso, tornando fácil compartilhá-los e instalá-los com um único comando.
 
-Cada plugin é composto por arquivos `SKILL.md` — documentos em Markdown que ensinam o Claude Code a executar uma tarefa específica (chamadas de API, processamento de texto, interação com ferramentas externas), tudo orquestrado pelo próprio Claude. Há também skills de **conhecimento** (como a `winui3-app` e a `dotnet-api`), que não chamam APIs e trazem regras e lições aprendidas a seguir ao escrever ou revisar código.
+Cada plugin é composto por arquivos `SKILL.md` — documentos em Markdown que ensinam o Claude Code a executar uma tarefa específica (chamadas de API, processamento de texto, interação com ferramentas externas), tudo orquestrado pelo próprio Claude. Há também skills de **conhecimento** (como a `winui3-app`, a `dotnet-api` e a `dotnet-api-front`), que não chamam APIs e trazem regras e lições aprendidas a seguir ao escrever ou revisar código.
 
 ---
 
@@ -55,7 +55,7 @@ O Claude Code pode atualizar automaticamente marketplaces e seus plugins na inic
 | [`board-plugin`](#board-plugin--trello) | `trello-card`, `generate-card-trello` | `TRELLO_API_KEY`, `TRELLO_TOKEN` |
 | [`wordpress-plugin`](#wordpress-plugin--wordpress-api-rest-wpv2) | `wordpress-post` | `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` |
 | [`winui-plugin`](#winui-plugin--winui-3--windows-app-sdk) | `winui3-app` | nenhuma |
-| [`dotnet-api-plugin`](#dotnet-api-plugin--apis-rest-em-net-10) | `dotnet-api` | nenhuma |
+| [`dotnet-api-plugin`](#dotnet-api-plugin--apis-rest-em-net-10) | `dotnet-api`, `dotnet-api-front` | nenhuma |
 
 ### `google-plugin` — Google Drive, Docs, Sheets, Slides e draw.io
 
@@ -158,7 +158,9 @@ Como gerar a Application Password e configurar as variáveis: [credentials-setup
 |---|---|
 | `dotnet-api` | Cria, amplia e revisa APIs REST em .NET 10 com DDD em camadas, PostgreSQL (EF Core 10), JWT Bearer em dois esquemas (usuário e sistema cliente), permissões no banco, multi-tenant por organização com filtro global do EF, FluentValidation, MapearAuto, OData, Swagger, Hangfire, RabbitMQ, e-mail com outbox, Serilog, health checks e testes NUnit (unitários e de integração com Testcontainers). Comandos: `/dotnet-api nova <NomeApi>` gera a solução completa com Usuário, Sistema Cliente e Organização; `/dotnet-api crud <Entidade>` adiciona um CRUD em todas as camadas com testes; `/dotnet-api revisar` confere uma API existente contra as regras |
 
-**Variáveis de ambiente:** nenhuma — é uma skill de conhecimento e geração de código. A skill não roda build, migration nem teste: ao terminar, informa os comandos (`dotnet build`, `dotnet ef migrations add ...`, `dotnet test` — este último precisa do Docker rodando).
+| `dotnet-api-front` | Cria, amplia e revisa o painel administrativo web das APIs da `dotnet-api`: React + Vite + TypeScript, TanStack Router e Query, shadcn/ui + Tailwind, React Hook Form + Zod e cliente gerado pelo Orval a partir do Swagger. Já trata o contrato dessas APIs (token de aplicação, JWT com refresh rotacionado e renovação serializada entre abas, permissões, OData paginado, ativação e nova senha). É **white label**: pergunta o sistema de design (tokens, marca, site ou projeto de referência) e, sem resposta, gera um design básico. Comandos: `/dotnet-api-front novo`, `/dotnet-api-front tela <Entidade>`, `/dotnet-api-front design`, `/dotnet-api-front revisar` |
+
+**Variáveis de ambiente:** nenhuma — é uma skill de conhecimento e geração de código. As skills não rodam build, migration, dev server nem teste: ao terminar, informa os comandos (`dotnet build`, `dotnet ef migrations add ...`, `dotnet test` — este último precisa do Docker rodando; no painel, `pnpm dev`, `pnpm typecheck`, `pnpm test`).
 
 ---
 

@@ -9,6 +9,7 @@
 ├── Directory.Packages.props         # versões centralizadas
 ├── Dockerfile, .dockerignore, .gitignore, .editorconfig
 ├── CLAUDE.md, README.md
+├── {NomeApi}.postman_collection.json, {NomeApi}.postman_environment.json   # postman.md
 ├── src/
 │   ├── Backend/
 │   │   ├── {NomeApi}.API/             # Presentation: controllers, filtros, middlewares, segurança, Swagger, jobs, health checks
@@ -342,4 +343,5 @@ Depois de criados, remova `Version=` dos `PackageReference` (gestão central) e 
 8. **API** ([api-e-pipeline.md](api-e-pipeline.md), [seguranca.md](seguranca.md), [jobs-mensageria-email.md](jobs-mensageria-email.md)).
 9. **Testes** ([testes.md](testes.md)).
 10. `appsettings*.json`, `Dockerfile`, `.dockerignore`, `README.md`, `CLAUDE.md`.
-11. Informe ao usuário os comandos `dotnet build`, `dotnet user-secrets set ...` (lista em [inicializacao-e-configuracao.md](inicializacao-e-configuracao.md#user-secrets)), `dotnet ef migrations add Inicial` e `dotnet test`.
+11. `{NomeApi}.postman_collection.json` e `{NomeApi}.postman_environment.json` ([postman.md](postman.md)) — por último, porque saem dos controllers e DTOs já escritos e do `launchSettings.json`.
+12. Informe ao usuário os comandos `dotnet build`, `dotnet user-secrets set ...` (lista em [inicializacao-e-configuracao.md](inicializacao-e-configuracao.md#user-secrets)), `dotnet ef migrations add Inicial` e `dotnet test`.

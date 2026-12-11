@@ -32,6 +32,7 @@ Leia o `CLAUDE.md` da API e um CRUD existente (Organização) antes de gerar: as
 | 11 | API | `Controllers/{Entidade}Controller.cs`; `ConsultaOData.Ajustes` se houver campo sensível; exemplos do Swagger | [api-e-pipeline.md](api-e-pipeline.md#controllers) |
 | 12 | TestUtil | `Requests/RequestCadastrar{Entidade}Builder.cs`, `Entities/{Entidade}Builder.cs`, `Repositories/{Entidade}RepositoryBuilder.cs` | [testes.md](testes.md#testutil) |
 | 13 | Testes | `UseCases.Test/{Entidade}/`, `Validators.Test/{Entidade}/`, `WebApi.Test/{Entidade}/` com os casos obrigatórios | [testes.md](testes.md#casos-obrigatórios) |
+| 14 | Raiz | `{NomeApi}.postman_collection.json` — pasta `{Entidade}`; `{NomeApi}.postman_environment.json` — variável `{entidade}Id` | [postman.md](postman.md#dotnet-api-crud) |
 
 Use cases e repositórios são registrados por reflection; configurações EF, pelo `ApplyConfigurationsFromAssembly`; o filtro de tenant, pela interface. **Nenhum arquivo de DI precisa mudar** — se precisou, algo saiu do padrão.
 
@@ -158,6 +159,7 @@ dotnet test
 ```
 
 3. Peça para revisar a migration gerada antes do commit: tabela `{Entidade}`, colunas `citext`, `UK_{Entidade}_IdOrganizacao_Nome`, `FK_{Entidade}_Organizacao` com `RESTRICT`.
+4. Se a API tem painel gerado pela `dotnet-api-front`, mencione que as telas da entidade saem com `/dotnet-api-front tela {Entidade}`.
 
 ## Checklist do CRUD
 
@@ -167,4 +169,5 @@ dotnet test
 - [ ] Mapas com `Ignore` de `Id`, `DataCriacaoUtc`, `IdOrganizacao` e navegações.
 - [ ] Campos sensíveis fora do EDM (`ConsultaOData.Ajustes`).
 - [ ] Testes: use cases, validators e endpoints, incluindo `Erro_OutraOrganizacao` (404).
+- [ ] Pasta da entidade na collection do Postman e `{entidade}Id` no environment.
 - [ ] Comandos de build, migration e teste informados, não executados.

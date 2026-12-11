@@ -222,18 +222,53 @@ public sealed class SeedDadosIniciais(
 }
 ```
 
-`appsettings.Development.json` — o que muda em desenvolvimento, ainda sem segredo:
+`appsettings.Development.json` — gere com **todas** as seções abaixo, para o desenvolvedor ver o que configurar em desenvolvimento; os campos de credencial (`Conexao`, `ChaveAssinatura`, `TokensPermitidos`, `TokenHealthCheck`) ficam **vazios**, e os valores reais vão no user-secrets ([abaixo](#user-secrets)):
 
 ```json
 {
+  "ConnectionStrings": {
+    "Conexao": ""
+  },
   "Configuracoes": {
+    "JwtUsuario": {
+      "ChaveAssinatura": "",
+      "Emissor": "{NomeApi}",
+      "Audiencia": "{NomeApi}.Usuario",
+      "TempoValidadeMinutos": 15
+    },
+    "JwtSistemaCliente": {
+      "ChaveAssinatura": "",
+      "Emissor": "{NomeApi}",
+      "Audiencia": "{NomeApi}.SistemaCliente",
+      "TempoValidadeMinutos": 30
+    },
+    "TokensAplicacao": {
+      "TokensPermitidos": [],
+      "TokenHealthCheck": ""
+    },
+    "TokensFluxo": {
+      "RefreshTokenDias": 7,
+      "TokenAtivacaoHoras": 12,
+      "TokenNovaSenhaHoras": 1,
+      "MaximoTentativasEnvioEmail": 5
+    },
     "Front": { "Url": "http://localhost:5173" },
-    "AdministradorInicial": { "Email": "admin@{nomeapi}.local", "Cpf": "52998224725" },
+    "AdministradorInicial": {
+      "Email": "admin@{nomeapi}.local",
+      "Cpf": "52998224725"
+    },
+    "RabbitMq": {
+      "Habilitado": false,
+      "Host": "localhost",
+      "Usuario": "guest"
+    },
     "Jobs": { "Dashboard": { "Usuario": "admin" } }
   },
   "Serilog": { "MinimumLevel": { "Default": "Debug" } }
 }
 ```
+
+- Nunca preencha senha, chave ou token neste arquivo, nem com valor "de exemplo": ele é commitado. String vazia aqui não apaga o valor do user-secrets, que é carregado depois e prevalece.
 
 - Com `ChaveAssinatura`, `TokensPermitidos` e `Conexao` vazios **a API não sobe** (`ValidateOnStart`), e a mensagem diz qual seção falta. É de propósito: melhor do que subir com chave vazia.
 - `Emissor` e `Audiencia` diferentes por esquema de JWT ([seguranca.md](seguranca.md#jwt-bearer-com-dois-esquemas)).
